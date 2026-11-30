@@ -20,11 +20,11 @@ do
     sudo chmod 666 /home/$username/homework
     sudo chmod 666 /home/$username/projects
 done
+# outputs a message indicating that the users were successfully created
+echo "Successfully created users"
 
 # Creates a file named homework1.txt in atanaka's homework directory
 sudo touch /home/atanaka/homework/homework1.txt
-# Creates a file named homework1.txt in alee's homework directory
-sudo touch /home/alee/homework/homework1.txt
 # sets the permissions of the homework1.txt file to 666
 sudo chmod 666 /home/atanaka/homework/homework1.txt
 
@@ -32,7 +32,7 @@ sudo chmod 666 /home/atanaka/homework/homework1.txt
 sudo echo "My Answers" > /home/atanaka/homework/homework1.txt
 
 # Creates a hard link between "homework1" in alee's "homework" directory, to "homework 1" in atanaka's "homework" directory
-sudo ln /home/alee/homework/homework1.txt /home/atanaka/homework/homeowrk1.txt
+sudo ln /home/atanaka/homework/homework1.txt /home/alee/homework/homework1.txt
+# outputs a message indicating that the hard link was successfully created
+echo "Successfully created hard link"
 
-# outputs a message indicating that the users were successfully created
-echo "Successfully created users"
