@@ -23,11 +23,16 @@ done
 
 # Creates a file named homework1.txt in atanaka's homework directory
 sudo touch /home/atanaka/homework/homework1.txt
+# Creates a file named homework1.txt in alee's homework directory
+sudo touch /home/alee/homework/homework1.txt
 # sets the permissions of the homework1.txt file to 666
 sudo chmod 666 /home/atanaka/homework/homework1.txt
 
 # Adds the text "My Answers" to the homework1.txt file in atanaka's homework directory
 sudo echo "My Answers" > /home/atanaka/homework/homework1.txt
+
+# Creates a hard link between "homework1" in alee's "homework" directory, to "homework 1" in atanaka's "homework" directory
+sudo ln /home/alee/homework/homework1.txt /home/atanaka/homework/homeowrk1.txt
 
 # outputs a message indicating that the users were successfully created
 echo "Successfully created users"
