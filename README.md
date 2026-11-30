@@ -1,2 +1,2 @@
 # intro_cyber
-Use **"sudo ./setup.sh"** name to run the automation.
+Use **"sudo ./setup.sh"** to run the automation.
