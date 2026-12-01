@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # This script creates multiple users based on an array of usernames.
+# I asked AI to explain how printf works, and I also asked it to explain how to use printf to make colored text.
 
 # the array of usernames
 usernames=("atanaka" "alee" "rpatel")
