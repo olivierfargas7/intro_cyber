@@ -36,3 +36,7 @@ sudo ln /home/atanaka/homework/homework1.txt /home/alee/homework/homework1.txt
 # outputs a message indicating that the hard link was successfully created
 echo "Successfully created hard link"
 
+# Creates a symbolic link from “homework1” in rpatel’s “homework” directory to “homework1” in atanaka’s “homework” directory
+sudo ln -s /home/atanaka/homework/homework1.txt /home/rpatel/homework/homework1.txt
+# outputs a message indicating that the symbolic link was successfully created
+echo "Successfully created symbolic link"
