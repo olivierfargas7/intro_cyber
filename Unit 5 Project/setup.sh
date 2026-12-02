@@ -42,13 +42,13 @@ sudo ln -s /home/atanaka/homework/homework1.txt /home/rpatel/homework/homework1.
 # outputs a message indicating that the symbolic link was successfully created
 printf "\e[36mSuccessfully created symbolic link\n\n\e[0m"
 
-# Prints the contents of “homework1” to the terminal for each user
-printf  "\e[35mContents of homework1.txt for $username:\n\e[33m⌊_\t\e[31m"
-sudo cat /home/atanaka/homework/homework1.txt
-printf  "\e[35mContents of homework1.txt for $username:\n\e[33m⌊_\t\e[31m"
-sudo cat /home/alee/homework/homework1.txt
-printf  "\e[35mContents of homework1.txt for $username:\n\e[33m⌊_\t\e[31m"
-sudo cat /home/rpatel/homework/homework1.txt
+# Prints the contents of “homework1” to the terminal for each user by looping through the array
+for username in "${usernames[@]}"
+do
+    printf  "\e[35mContents of homework1.txt for $username:\n\e[33m⌊_\t\e[31m"
+    sudo cat /home/$username/homework/homework1.txt
+done
+
 
 # outputs a message saying that the script ran successfully given that there were no errors in the output above
 printf "\e[36m\nScript ran successfully unless there were any errors above. Please check the output for any errors.\n\e[0m"
