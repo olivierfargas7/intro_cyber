@@ -20,7 +20,8 @@ fi
 
 
 if [[ "$COMPRESSION" == GZIP ]]; then
-    # TODO: COMPRESS $FILE USING GZIP
+    # COMPRESSES $FILE USING GZIP
+    sudo gzip -k $FILE
 
 elif [[ "$COMPRESSION" == XZ ]]; then
     # TODO: COMPRESS $FILE USING XZ
