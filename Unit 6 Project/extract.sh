@@ -3,6 +3,7 @@
 # This script takes an archive or compressed file and a hash file as input.
 # It decompresses/extracts the archive based on its extension. 
 # It then hashes the extracted file and checks whether the result equals the hash file.
+# It makes it so that it can extract using gzip, xz, bzip2, zip, and tar.
 
 ARCHIVE=$1
 FILE="${ARCHIVE%.*}"
@@ -19,19 +20,24 @@ if [[ ! -f $HASH ]]; then
 fi
 
 if [[ "$ARCHIVE" == *.gz ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING GZIP
+    # Decompresses $ARCHIVE using gzip
+    sudo gzip -d $ARCHIVE 
 
 elif [[ "$ARCHIVE" == *.xz ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING XZ
+    # Decompresses $ARCHIVE using xz
+    sudo xz -d $ARCHIVE
 
 elif [[ "$ARCHIVE" == *.bz2 ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING BZIP2
+    # Decompresses $ARCHIVE using bzip2
+    sudo bzip2 -d $ARCHIVE
 
 elif [[ "$ARCHIVE" == *.zip ]]; then
-    # TODO: DECOMPRESS $ARCHIVE USING ZIP
+    # Decompresses $ARCHIVE using zip
+    sudo unzip $ARCHIVE
 
 elif [[ "$ARCHIVE" == *.tar ]]; then
-    # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
+    # Extracts $ARCHIVE using tar with decompression 
+    sudo tar -x $ARCHIVE 
 
 else
     echo "ERROR: invalid archive format: $ARCHIVE"
