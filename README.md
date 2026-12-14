@@ -1,2 +1,2 @@
 # intro_cyber
-Use **"sudo ./setup.sh"** to run the automation.
+Use **"./compress.sh [FILE] [COMPRESSION METHOD (GZIP, XZ, BZIP2, ZIP, TAR)]"** to run the compression script, and **"./extract.sh"**.
