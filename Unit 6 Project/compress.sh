@@ -18,6 +18,7 @@ fi
 
 # COMPUTES THE MD5SUM HASH OF $FILE and stores the output in $HASH
 sudo md5sum $FILE > $HASH
+echo "MD5 hash computed and stored in $HASH"
 
 if [[ "$COMPRESSION" == GZIP ]]; then
     # COMPRESSES $FILE USING GZIP
@@ -48,3 +49,6 @@ else
     echo "ERROR: invalid compression format: $COMPRESSION"
     exit 1
 fi
+
+# Reminds user to look for the hash file in the current directory to properly run extract.sh
+echo "Remember to look for the hash file in the current directory to properly run extract.sh ($HASH)."
