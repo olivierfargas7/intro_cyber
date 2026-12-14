@@ -16,24 +16,33 @@ if [[ ! -f $FILE ]]; then
     exit 1
 fi
 
-# TODO: COMPUTE THE MD5SUM HASH OF $FILE and store the output in $HASH
-
+# COMPUTES THE MD5SUM HASH OF $FILE and stores the output in $HASH
+sudo md5sum $FILE > $HASH
 
 if [[ "$COMPRESSION" == GZIP ]]; then
     # COMPRESSES $FILE USING GZIP
     sudo gzip -k $FILE
+    echo "File compressed using GZIP: $FILE.gz"
 
 elif [[ "$COMPRESSION" == XZ ]]; then
-    # TODO: COMPRESS $FILE USING XZ
+    # COMPRESSES $FILE USING XZ
+    sudo xz -k $FILE
+    echo "File compressed using XZ: $FILE.xz"
 
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
-    # TODO: COMPRESS $FILE USING BZIP2
+    # COMPRESSES $FILE USING BZIP2
+    sudo bzip2 -k $FILE
+    echo "File compressed using BZIP2: $FILE.bz2"
 
 elif [[ "$COMPRESSION" == ZIP ]]; then
-    # TODO: COMPRESS $FILE to $ZIP USING ZIP
+    # COMPRESSES $FILE to $ZIP USING ZIP
+    sudo zip $ZIP $FILE
+    echo "File compressed using ZIP: $ZIP"
 
 elif [[ "$COMPRESSION" == TAR ]]; then
-    # TODO: COMPRESS $FILE to $ARCHIVE USING TAR
+    # COMPRESSES $FILE to $ARCHIVE USING TAR
+    sudo tar -cvf $ARCHIVE $FILE
+    echo "File compressed using TAR: $ARCHIVE"
 
 else
     echo "ERROR: invalid compression format: $COMPRESSION"
