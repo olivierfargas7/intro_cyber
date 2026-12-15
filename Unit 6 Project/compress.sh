@@ -42,7 +42,7 @@ elif [[ "$COMPRESSION" == ZIP ]]; then
 
 elif [[ "$COMPRESSION" == TAR ]]; then
     # COMPRESSES $FILE to $ARCHIVE USING TAR
-    sudo tar -cvf $ARCHIVE $FILE
+    sudo tar -czvf $ARCHIVE $FILE
     echo "File compressed using TAR: $ARCHIVE"
 
 else
